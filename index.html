@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OrbitTab — Stellar payment requests that reconcile themselves</title>
+  <meta name="description" content="Create a Stellar payment request, share one link, and let Horizon verify the payment by memo. No backend, no account." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="brand"><span class="orbit" aria-hidden="true"></span> OrbitTab</div>
+    <h1>Send a payment request.<br />Stellar settles it, OrbitTab proves it.</h1>
+    <p class="lede">
+      Freelancers and small sellers lose time matching “did they pay?” screenshots to invoices.
+      OrbitTab turns every request into a memo-coded Stellar payment, then reconciles it
+      automatically against Horizon — amount, destination and memo must all match before a
+      request is marked paid.
+    </p>
+    <div class="hero-actions">
+      <button id="demoBtn" class="primary">▶ Run the one-click testnet demo</button>
+      <a class="ghost" href="#create">Create a request</a>
+    </div>
+    <p id="demoStatus" class="status" role="status"></p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main>
+    <section id="create" class="card">
+      <h2>Create a payment request</h2>
+      <form id="requestForm">
+        <label>Title <input name="title" required placeholder="Logo design — final invoice" /></label>
+        <label>Amount (XLM) <input name="amount" required inputmode="decimal" placeholder="25" /></label>
+        <label>Recipient G-address <input name="recipient" required placeholder="G…" autocomplete="off" /></label>
+        <label>Network
+          <select name="network">
+            <option value="testnet">Testnet</option>
+            <option value="public">Mainnet (verify only)</option>
+          </select>
+        </label>
+        <label>Note <input name="note" placeholder="Optional" /></label>
+        <button class="primary" type="submit">Create &amp; get share link</button>
+      </form>
+      <p class="hint">
+        The share link encodes the whole request in its URL hash. There is no OrbitTab server
+        and no account — anyone with the link sees exactly what to pay, and to whom.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Your requests</h2>
+      <div id="requests" class="requests"></div>
+      <p id="empty" class="hint">Nothing yet. Run the demo or create a request above.</p>
+    </section>
+
+    <section class="card how">
+      <h2>How reconciliation works</h2>
+      <ol>
+        <li>Each request gets a unique memo code such as <code>ORB-7K2QX9</code>.</li>
+        <li>The payer sends XLM to the recipient with that memo from any Stellar wallet.</li>
+        <li>OrbitTab reads the recipient’s payments from Horizon and checks destination,
+            native asset, amount and the parent transaction’s memo.</li>
+        <li>Only a full match flips the request to <strong>paid</strong> and unlocks a receipt
+            with the transaction hash and explorer link.</li>
+      </ol>
+      <p class="hint">
+        Demo keys are generated in your browser for testnet only, funded by Friendbot, and never
+        stored or sent anywhere. Never paste a mainnet secret key into this page — it never asks for one.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Built for Stellar Hacks: Full Orbit · Open source · Testnet demo, mainnet verification
+  </footer>
+
+  <script type="importmap">
+    { "imports": { "@stellar/stellar-sdk": "https://esm.sh/@stellar/stellar-sdk@13.3.0" } }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

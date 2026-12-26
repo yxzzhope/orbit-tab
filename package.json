@@ -1,0 +1,1 @@
+{"description":"Stellar payment requests that reconcile themselves via Horizon memo matching.","license":"MIT","name":"orbit-tab","private":true,"scripts":{"start":"python3 -m http.server 8000","test":"node --test test/lib.test.mjs"},"type":"module","version":"1.0.0"}
