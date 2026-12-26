@@ -55,6 +55,11 @@ A real OrbitTab payment request, paid and reconciled through Horizon:
 - Payer: `GAECCB76B3CR2YGZOLJJXJTTOOUZ34TUAZDCPS6E3JFJHBU5OK45BSCN`
 - Payee: `GBUWE3WHRDQARLS6MJGKZKV2SSACZ5JESNSQ4KFV5RZDGOJOAUBP6A4Y`
 
+The browser demo path was verified headlessly with the same code the page
+runs: transaction
+[`118b4ccfc433fe0ae76160293009ebca08a274ba43a4b835c57adde1d59dff93`](https://stellar.expert/explorer/testnet/tx/118b4ccfc433fe0ae76160293009ebca08a274ba43a4b835c57adde1d59dff93),
+memo `ORB-CDF9M8`, reconciled through Horizon.
+
 Reproduce it any time with `python3 scripts/demo_tx.py` — it prints fresh
 evidence JSON and refuses to report success unless reconciliation matches.
 
